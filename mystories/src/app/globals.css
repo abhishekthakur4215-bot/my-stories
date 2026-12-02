@@ -1,0 +1,828 @@
+
+/* ================================
+   GLOBAL RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #fff7ef;
+  color: #101828;
+  font-size: 16px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* ================================
+   MY STORIES PAGE
+================================ */
+
+.my-stories-page {
+  width: calc(100% - 150px);
+  max-width: 1300px;
+  margin: 26px auto 40px;
+}
+
+/* ================================
+   PAGE HEADING
+================================ */
+
+.my-stories-header {
+  margin-bottom: 36px;
+}
+
+.my-stories-header h1 {
+  margin: 0 0 5px;
+  color: #0d2865;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.my-stories-header p {
+  margin: 0;
+  color: #101828;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* ================================
+   FILTER TOOLBAR
+================================ */
+
+.my-stories-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.my-stories-filters {
+  display: grid;
+  grid-template-columns: 190px 190px 190px 260px;
+  gap: 8px;
+  align-items: center;
+}
+
+.my-stories-filter-item {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Existing UX4G component wrappers */
+
+.my-stories-filter-item .ux4g-md-col-4 {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+.my-stories-filter-item .ux4g-relative {
+  width: 100%;
+}
+
+/* ================================
+   UX4G DROPDOWN
+================================ */
+
+.my-stories-filter-item .ux4g-dropdown {
+  width: 100%;
+}
+
+.my-stories-filter-item .ux4g-dropdown-control {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #f1d6d0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #f4513d;
+  font-size: 16px;
+}
+
+.my-stories-filter-item .ux4g-dropdown-control:hover {
+  border-color: #ff7868;
+}
+
+.my-stories-filter-item .ux4g-dropdown-text {
+  color: #f4513d;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.my-stories-filter-item .ux4g-dropdown-caret {
+  color: #f4513d;
+  font-size: 18px;
+}
+
+.my-stories-filter-item .ux4g-dropdown-menu {
+  z-index: 100;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ================================
+   UX4G DATE RANGE
+================================ */
+
+.my-stories-filter-item .ux4g-date-range-picker {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 12px;
+  border: 1px solid #ffb9ad;
+  border-radius: 12px;
+  background: #fbd4ce;
+  gap: 8px;
+}
+
+.my-stories-filter-item .ux4g-date-picker-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-stories-filter-item .ux4g-date-picker-input-wrap {
+  width: 100%;
+}
+
+.my-stories-filter-item .ux4g-date-picker-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: black;
+  font-size: 18px;
+}
+
+.my-stories-filter-item .ux4g-date-picker-input::placeholder {
+  color: #f4513d;
+  opacity: 1;
+}
+
+.my-stories-filter-item .ux4g-date-picker-icon {
+  color: #f4513d;
+}
+
+/* ================================
+   CREATE NEW STORY BUTTON
+================================ */
+
+.create-story-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 190px;
+  height: 42px;
+  margin-left: auto;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: #f4513d;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.create-story-btn:hover {
+  background: #e94330;
+}
+
+/* ================================
+   TABLE CONTAINER
+================================ */
+
+.my-stories-table-card {
+  width: 100%;
+  padding: 18px 24px 35px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+/* ================================
+   UX4G TABLE
+================================ */
+
+.my-stories-table-card .ux4g-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.my-stories-table-card .ux4g-table {
+  width: 100%;
+  min-width: 1250px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.my-stories-table-card .ux4g-table th {
+  padding: 14px 12px;
+  color: #777777;
+  background: #ffffff;
+  font-size: 17px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.my-stories-table-card .ux4g-table td {
+  height: 70px;
+  padding: 12px;
+  color: #101828;
+  font-size: 17px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Table Border Remove */
+.my-stories-table-card .ux4g-table,
+.my-stories-table-card .ux4g-table th,
+.my-stories-table-card .ux4g-table td,
+.my-stories-table-card .ux4g-table tbody tr {
+  border: none !important;
+}
+
+.my-stories-table-card .ux4g-table {
+  border-collapse: collapse;
+}
+
+.my-stories-table-card .ux4g-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Table horizontal scrollbar */
+
+.my-stories-table-card .ux4g-table-responsive::-webkit-scrollbar {
+  height: 12px;
+}
+
+.my-stories-table-card .ux4g-table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.my-stories-table-card .ux4g-table-responsive::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+  border-radius: 10px;
+}
+
+.my-stories-table-card .ux4g-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+/* ================================
+   PAGINATION
+================================ */
+
+.my-stories-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 38px;
+}
+
+.my-stories-pagination .ux4g-pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  width: 100%;
+}
+
+.my-stories-pagination .ux4g-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-stories-pagination .ux4g-page-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 34px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #667085;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.my-stories-pagination .ux4g-page-number.active {
+  border-color: #ff624f;
+  color: #f4513d;
+}
+
+.my-stories-pagination .ux4g-page-nav {
+  border: none;
+  background: transparent;
+  color: #777777;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.my-stories-pagination .ux4g-page-nav:disabled {
+  color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* ================================
+   PAGE SIZE
+================================ */
+
+.my-stories-pagination .ux4g-page-size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #667085;
+  font-size: 15px;
+}
+
+.my-stories-pagination .ux4g-page-size-select-wrapper {
+  position: relative;
+}
+
+.my-stories-pagination .ux4g-page-size select {
+  min-width: 90px;
+  height: 42px;
+  padding: 0 28px 0 12px;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #101828;
+  cursor: pointer;
+}
+
+
+
+
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1200px) {
+  .my-stories-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1;
+  }
+
+  .my-stories-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-stories-page {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+  }
+
+  .my-stories-header {
+    margin-bottom: 24px;
+  }
+
+  .my-stories-header h1 {
+    font-size: 27px;
+  }
+
+  .my-stories-header p {
+    font-size: 15px;
+  }
+
+  .my-stories-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-stories-filters {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .create-story-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .my-stories-table-card {
+    padding: 12px;
+  }
+
+  .my-stories-pagination .ux4g-pagination-wrapper {
+    gap: 18px;
+  }
+
+  .my-stories-pagination .ux4g-pagination {
+    gap: 2px;
+  }
+}
+/*  single Date Range field */
+
+.my-stories-filter-item
+.ux4g-date-range-picker
+.ux4g-date-picker-container:nth-of-type(2),
+.my-stories-filter-item
+.ux4g-date-range-separator {
+  display: none;
+}
+
+
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.table-actions button {
+  border: none;
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  color:#f4513d;; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-actions button:hover {
+  color: #0d6efd;
+}
+
+
+/* Date Range Popup */
+
+.ux4g-date-range-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 9999;
+
+  width: 330px;
+  max-width: 95vw;
+
+  padding: 14px;
+  background: #ffffff;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* From and To Fields */
+
+.ux4g-date-range-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ux4g-date-range-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.ux4g-date-range-field input {
+  width: 100%;
+  height: 46px;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* Footer Buttons */
+
+.ux4g-date-range-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.create-story-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.create-story-content {
+  position: relative;
+  width: 600px;
+  max-width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.close-story-modal {
+  display: block;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+/* Create Story Heading */
+
+.create-story-modal h1 {
+  font-size: 25px;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 4px;
+}
+
+.create-story-modal > p {
+  font-size: 17px;
+  color: #555;
+  margin: 0 0 34px;
+}
+
+/* Card */
+
+.create-story-modal .ux4g-card {
+  width: 100%;
+  border: 1px solid #dce0e5;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* Card Body */
+
+.create-story-modal .ux4g-card-body {
+  padding: 18px 17px 0;
+  align-items: flex-start;
+}
+
+/* Icon Box */
+
+.create-story-modal .ux4g-card-header-img {
+  width: 55px;
+  min-width: 55px;
+  height: 55px;
+  background: #fff0ec;
+  border-radius: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+}
+
+/* Card Title */
+
+.create-story-modal .card-tag-first h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+/* Card Description */
+
+.create-story-modal .card-group p {
+  font-size: 18px;
+  line-height: 1.45;
+  color: #303030;
+  margin: 0;
+}
+
+/* Card Footer */
+
+.create-story-modal .ux4g-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 17px;
+  border: none;
+}
+
+/* Upload Button */
+
+.create-story-modal .ux4g-card-footer button {
+  width: auto;
+  background: transparent;
+  border: none;
+  color: #ff563e;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.create-story-modal .ux4g-card-footer button:hover {
+  background: transparent;
+  color: #dc402b;
+}
+
+/* Modal Overlay */
+
+.create-story-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Modal Content */
+
+.create-story-content {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 10px;
+  padding: 18px 21px;
+  box-sizing: border-box;
+}
+
+/* Close Button */
+
+.close-story-modal {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  color: #ddd;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+
+@media (max-width: 600px) {
+  .create-story-content {
+    padding: 18px 14px;
+  }
+
+  .create-story-modal .card-group p {
+    font-size: 15px;
+  }
+
+  .create-story-modal .ux4g-card-body {
+    gap: 12px;
+  }
+}
+
+.ux4g-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+}
+
+.ux4g-table {
+  min-width: 1700px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Actions always visible */
+.ux4g-table th.action-column,
+.ux4g-table td.action-column {
+  position: sticky;
+  right: 0;
+  background: #fff;
+  z-index: 2;
+  min-width: 160px;
+  white-space: nowrap;
+}
+
+/* Actions header */
+.ux4g-table th.action-column {
+  z-index: 3;
+}
+
+.category-chip {
+  background-color: #c44316;
+  color: #ffffff;
+  border: 1px solid #c44316;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+/* Horizontal Scrollbar */
+
+.ux4g-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #999 #f1f1f1;
+}
+
+/* Table width */
+
+.ux4g-table {
+  min-width: 1100px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Likes column initially right side */
+
+.likes-column {
+  min-width: 90px;
+  white-space: nowrap;
+}
+
+/* Actions column */
+
+.action-column {
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+/* Scrollbar styling */
+
+.ux4g-table-responsive::-webkit-scrollbar {
+  height: 7px;
+}
+
+.ux4g-table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.ux4g-table-responsive::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 10px;
+}
+
+.ux4g-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Selected Category Text */
+
+.category-selected-text {
+  color: #f4513d;
+  font-size: 15px;
+  font-weight: 400;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+/* Remove Outer Table Border */
+.my-stories-table-card,
+.my-stories-table-card .ux4g-table-rounded,
+.my-stories-table-card .ux4g-table-responsive {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}

@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.7",
+    "axios": "^1.21.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.75.0",
+    "react-hook-form": "^7.92.0",
+    "react-toastify": "^11.2.0",
+    "recharts": "^3.11.0",
+    "ux4g-web-components": "^3.0.3",
+    "zod": "^4.6.7"
+  }
+}
